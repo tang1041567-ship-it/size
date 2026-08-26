@@ -1,0 +1,56 @@
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+local currentScale = 1
+local minScale = 0.5
+local maxScale = 3
+local step = 0.1
+
+-- สร้าง GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "CharacterSizeMenu"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 260, 0, 210)
+frame.Position = UDim2.new(0.5, -130, 0.5, -105)
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 45)
+title.Text = "ปรับขนาดตัวละคร"
+title.TextScaled = true
+title.Parent = frame
+
+local sizeLabel = Instance.new("TextLabel")
+sizeLabel.Size = UDim2.new(1, 0, 0, 35)
+sizeLabel.Position = UDim2.new(0, 0, 0, 50)
+sizeLabel.TextScaled = true
+sizeLabel.Parent = frame
+
+local function applyScale()
+	local character = player.Character
+	if not character then return end
+
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then return end
+
+	for _, name in ipairs({
+		"BodyHeightScale",
+		"BodyWidthScale",
+		"BodyDepthScale",
+		"HeadScale"
+	}) do
+		local value = humanoid:FindFirstChild(name)
+		if value then
+			value.Value = currentScale
+		end
+	end
+
+	sizeLabel.Text = "ขนาด: " .. string.format("%.1f", currentScale)
+end
+
+local minus = Instance.new("TextButton")
+minus.Size = UDim2.new(0, 80, 0, 50)
+minus.Position = UDim2.new(0, 20, 0, 100
